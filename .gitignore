@@ -1,0 +1,20 @@
+# Rust
+/target
+**/*.rs.bk
+
+# Cargo
+Cargo.lock
+/.cargo/
+
+# IDE/Editor
+/.vscode
+/.idea
+*.swp
+*.swo
+.DS_Store
+
+# Env/Secrets
+.env
+
+# Logs
+*.log
