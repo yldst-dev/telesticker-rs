@@ -10,11 +10,12 @@ on:
 jobs:
   build:
     runs-on: macos-latest
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
 
       - name: Set up Rust
-        uses: actions-rs/toolchain@v1
+        uses: actions-rs/toolchain@16499b5e05bf2e26879000db0c1d13f7e13fa3af
         with:
           toolchain: stable
           profile: minimal
@@ -22,16 +23,6 @@ jobs:
 
       - name: Add targets
         run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
-
-      - name: Cache cargo
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cargo/registry
-            ~/.cargo/git
-            target
-          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
-          restore-keys: ${{ runner.os }}-cargo-
 
       - name: Build arm64
         run: cargo build --release --target aarch64-apple-darwin
@@ -47,7 +38,7 @@ jobs:
             target/x86_64-apple-darwin/release/telesticker-rs
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: telesticker-rs-macos-universal
           path: target/universal/telesticker-rs
